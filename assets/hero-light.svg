@@ -10,54 +10,54 @@
 
   <!-- Left typography -->
   <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" fill="#0d1829">
-    <rect x="58" y="48" width="268" height="32" rx="16" fill="#e5eefc" stroke="#bfd3f5"/>
-    <circle cx="78" cy="64" r="5" fill="#0b875b"/>
-    <text x="92" y="69" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" font-weight="600" letter-spacing="1.2" fill="#1455d9">OPUS 5.6 · 90/10 STACK</text>
+    <rect x="54" y="46" width="268" height="32" rx="16" fill="#e5eefc" stroke="#bfd3f5"/>
+    <circle cx="74" cy="62" r="5" fill="#076a46"/>
+    <text x="88" y="67" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" font-weight="600" letter-spacing="1.2" fill="#1249ba">OPUS 5.6 · 90/10 STACK</text>
 
-    <text x="54" y="180" font-size="88" font-weight="800" letter-spacing="-3.2">Free Opus</text>
-    <text x="58" y="232" font-size="25" font-weight="500" fill="#3a4c67">Cut Opus 5.6 token burn. Route 90% of routine</text>
-    <text x="58" y="264" font-size="25" font-weight="500" fill="#3a4c67">work to free Sonnet 5.6, local Mac, and free APIs.</text>
+    <text x="50" y="176" font-size="88" font-weight="800" letter-spacing="-3.2">Free Opus</text>
+    <text x="54" y="228" font-size="25" font-weight="500" fill="#2c3e58">Cut Opus 5.6 token burn. Route 90% of routine</text>
+    <text x="54" y="260" font-size="25" font-weight="500" fill="#2c3e58">work to free Sonnet 5.6, local Mac, and free APIs.</text>
 
-    <!-- Evidence pills -->
-    <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" font-weight="600">
-      <rect x="58" y="302" width="172" height="38" rx="10" fill="#ffffff" stroke="#d0dcea"/>
-      <text x="74" y="326" fill="#d94826">-23% double-check</text>
+    <!-- Evidence pills (WCAG AA >= 6:1 contrast) -->
+    <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13.5" font-weight="700">
+      <rect x="54" y="302" width="196" height="38" rx="10" fill="#ffffff" stroke="#d0dcea"/>
+      <text x="68" y="326" fill="#b42c0d">Cut +23% double-check</text>
 
-      <rect x="242" y="302" width="186" height="38" rx="10" fill="#ffffff" stroke="#d0dcea"/>
-      <text x="258" y="326" fill="#d94826">-55% subagent tax</text>
+      <rect x="260" y="302" width="206" height="38" rx="10" fill="#ffffff" stroke="#d0dcea"/>
+      <text x="274" y="326" fill="#b42c0d">Cut +55% subagent tax</text>
 
-      <rect x="440" y="302" width="184" height="38" rx="10" fill="#e6f6ef" stroke="#a6dec7"/>
-      <text x="456" y="326" fill="#0b7a52">90% $0 routed</text>
+      <rect x="476" y="302" width="166" height="38" rx="10" fill="#e6f6ef" stroke="#96d7be"/>
+      <text x="492" y="326" fill="#076a46">90% $0 routed</text>
     </g>
   </g>
 
   <!-- Right architectural meter card -->
-  <g transform="translate(690 46)">
-    <rect width="454" height="308" rx="20" fill="#ffffff" stroke="#c8d7ea" stroke-width="2"/>
-    <rect x="0" y="0" width="454" height="44" rx="20" fill="#0e1b30"/>
-    <rect x="0" y="24" width="454" height="20" fill="#0e1b30"/>
-    <circle cx="24" cy="22" r="5" fill="#d94826"/>
+  <g transform="translate(684 46)">
+    <rect width="462" height="308" rx="20" fill="#ffffff" stroke="#c8d7ea" stroke-width="2"/>
+    <rect x="0" y="0" width="462" height="44" rx="20" fill="#0e1b30"/>
+    <rect x="0" y="24" width="462" height="20" fill="#0e1b30"/>
+    <circle cx="24" cy="22" r="5" fill="#e05232"/>
     <circle cx="42" cy="22" r="5" fill="#e8a33a"/>
-    <circle cx="60" cy="22" r="5" fill="#18a36c"/>
-    <text x="82" y="27" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#b9cce8">audit.cjs · token budget telemetry</text>
+    <circle cx="60" cy="22" r="5" fill="#2bd495"/>
+    <text x="82" y="27" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#c7d8f0">audit.cjs · token budget telemetry</text>
 
     <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace">
-      <text x="24" y="80" font-size="13" font-weight="700" fill="#506480">BEFORE · BLOATED 5.5 CONFIG</text>
-      <rect x="24" y="92" width="406" height="24" rx="7" fill="#fdece8" stroke="#f5c2b6"/>
-      <rect x="24" y="92" width="380" height="24" rx="7" fill="#d94826"/>
-      <text x="36" y="109" font-size="12" font-weight="700" fill="#ffffff">100% Opus max · +78% bloat</text>
+      <text x="24" y="80" font-size="13" font-weight="700" fill="#3a4e6b">BEFORE · BLOATED 5.5 CONFIG</text>
+      <rect x="24" y="92" width="414" height="26" rx="7" fill="#fdece8" stroke="#f0bcb0"/>
+      <rect x="24" y="92" width="388" height="26" rx="7" fill="#b42c0d"/>
+      <text x="36" y="110" font-size="12" font-weight="700" fill="#ffffff">100% Opus max · +78% verified bloat</text>
 
-      <text x="24" y="152" font-size="13" font-weight="700" fill="#506480">AFTER · LEAN 5.6 + 90/10 ROUTE</text>
-      <rect x="24" y="164" width="406" height="24" rx="7" fill="#e8f5ef" stroke="#b4e2cf"/>
-      <rect x="24" y="164" width="320" height="24" rx="7" fill="#0b875b"/>
-      <rect x="348" y="164" width="46" height="24" rx="7" fill="#1455d9"/>
-      <text x="36" y="181" font-size="12" font-weight="700" fill="#ffffff">90% free Sonnet 5.6 / apfel / API</text>
-      <text x="357" y="181" font-size="11" font-weight="700" fill="#ffffff">10%</text>
+      <text x="24" y="152" font-size="13" font-weight="700" fill="#3a4e6b">AFTER · LEAN 5.6 + 90/10 ROUTE</text>
+      <rect x="24" y="164" width="414" height="26" rx="7" fill="#e8f5ef" stroke="#a4d9c4"/>
+      <rect x="24" y="164" width="326" height="26" rx="7" fill="#086b47"/>
+      <rect x="354" y="164" width="48" height="26" rx="7" fill="#1249ba"/>
+      <text x="36" y="182" font-size="12" font-weight="700" fill="#ffffff">90% free Sonnet 5.6 / apfel / API</text>
+      <text x="364" y="182" font-size="11.5" font-weight="700" fill="#ffffff">10%</text>
 
-      <line x1="24" y1="214" x2="430" y2="214" stroke="#e2ebf5" stroke-width="1.5"/>
-      <text x="24" y="242" font-size="13" fill="#0d1829" font-weight="700">60-SECOND LOCAL CLI</text>
-      <text x="24" y="266" font-size="13" fill="#1455d9">$ ./doctor.sh &amp;&amp; node audit.cjs --diff</text>
-      <text x="24" y="288" font-size="12" fill="#506480">Zero deps · Node 20+ · MIT · Verified Dec 2026</text>
+      <line x1="24" y1="214" x2="438" y2="214" stroke="#e2ebf5" stroke-width="1.5"/>
+      <text x="24" y="240" font-size="13" fill="#0d1829" font-weight="700">60-SECOND LOCAL CLI</text>
+      <text x="24" y="264" font-size="12" font-weight="600" fill="#1249ba">$ ./doctor.sh &amp;&amp; node audit.cjs --diff example.md</text>
+      <text x="24" y="288" font-size="12" fill="#3a4e6b">Zero deps · Node 20+ · MIT · Verified Dec 2026</text>
     </g>
   </g>
 </svg>

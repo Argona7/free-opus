@@ -3,7 +3,7 @@
   <img src="assets/hero-light.svg" width="100%" alt="Free Opus: Cut Opus 5.6 token burn and route 90% of routine work to free models">
 </picture>
 
-[![Interactive Lab](https://img.shields.io/badge/Interactive_Lab-Open_Simulator-1455d9?style=for-the-badge)](https://free-opus.ocury.com/r1)
+[![Interactive Lab](https://img.shields.io/badge/Interactive_Lab-Open_Simulator-1249ba?style=for-the-badge)](https://free-opus.ocury.com/r1)
 [![One Paste](https://img.shields.io/badge/Setup-One_Paste-0e1b30?style=for-the-badge)](#one-paste)
 [![Follow](https://img.shields.io/badge/Follow-Argona0x-111111?style=for-the-badge)](https://x.com/intent/follow?screen_name=Argona0x)
 [![Telegram](https://img.shields.io/badge/Join-EN_Telegram-007db5?style=for-the-badge)](https://t.me/+r0clI4-MMC03ZjAy)
@@ -12,15 +12,15 @@
 
 **Stop burning Opus 5.6 quota on obsolete Opus 5.5 prompts and routine tasks.**
 
-Audit your `CLAUDE.md`, `.claude/agents/`, and `.mcp.json` locally in 60 seconds, strip the exact instructions Anthropic measured adding **+23%** (`double-check`) and **+55%** (forced subagents) in wasted tokens, and route 90% of everyday work to **free Sonnet 5.6**, local Apple Silicon (`apfel`), or permanent free-tier APIs so Opus 5.6 stays reserved for the hard 10%.
+Audit your `CLAUDE.md`, `.claude/agents/`, and `.mcp.json` locally in 60 seconds, strip the exact instructions Anthropic measured adding **+23%** (`double-check`) and **+55%** (forced subagents) in wasted tokens (**+78%** combined verified runtime bloat), and route 90% of everyday work to **free Sonnet 5.6**, local Apple Silicon (`apfel`), or permanent free-tier APIs so Opus 5.6 stays reserved for the hard 10%.
 
 No hacks. No ToS bypasses. Zero npm packages. Runs locally on Node 20+.
 
 ![Example audit run of audit.cjs on example.md](assets/demo.svg)
 
-[![License](https://img.shields.io/badge/license-MIT-0b875b)](LICENSE)
-[![Tests](https://img.shields.io/badge/tests-passing-0b875b)](test.cjs)
-[![Sources](https://img.shields.io/badge/sources_checked-2026--12--23-0b875b)](#sources)
+[![License](https://img.shields.io/badge/license-MIT-086b47)](LICENSE)
+[![Tests](https://img.shields.io/badge/tests-passing-086b47)](test.cjs)
+[![Sources](https://img.shields.io/badge/sources_checked-2026--12--23-086b47)](#sources)
 
 [60-Second Audit](#60-second-audit) · [One Paste](#one-paste) · [90/10 Free Stack](#9010-free-routing-stack) · [Templates & MCP](#templates--configs) · [Ecosystem](#ecosystem) · [Sources](#sources) · [Interactive Lab ↗](https://free-opus.ocury.com/r1)
 
@@ -32,7 +32,7 @@ Review [doctor.sh](doctor.sh) and [audit.cjs](audit.cjs) first. From the checkou
 
 ```sh
 ./doctor.sh
-node audit.cjs --diff < example.md
+node audit.cjs --diff example.md
 ```
 
 Audit your own config without modifying anything:
@@ -53,10 +53,10 @@ node audit.cjs .mcp.json
 | `max-effort-default` | `/effort max` or `effort: max` default | Rapid quota burn (`medium` already beats Opus 5.5 `max`) | Rewrites default to `medium` |
 | `caps-effort-bloat` | Stacked `IMPORTANT` / `CRITICAL` / `MUST ALWAYS` | Crude effort over-allocation | Calms phrasing to plain directives |
 | `terse-grammar` | `"sacrifice grammar for brevity"` | Degrades Opus 5.6 prose and clarity | Strips line |
-| `unbounded-research` | `"read every file"` / `"dump full logs"` | **10–33% research waste** (Anthropic) | Rewrites to narrow-output rule |
+| `unbounded-research` | `"read every file"` / `"dump full logs"` | **10–33% research savings range** (Anthropic, reported separately from +78% sum) | Rewrites to narrow-output rule |
 | `missing-test-cap` | Test commands without a single-pass rule | Re-runs passing suites | Appends Anthropic's 4-line test cap |
 | `bloated-memory-file` | >120 lines or >2,500 est. tokens loaded every turn | Anthropic cut **>80%** of its Claude Code prompt | Flags for split into on-demand docs |
-| `eager-mcp-bloat` | >5 always-loaded servers in `.mcp.json` | Pays tool-schema tokens on every turn | Flags for CLI / lazy loading |
+| `eager-mcp-bloat` | >5 always-loaded servers in `.mcp.json` | Pays tool-schema tokens on every turn | Keeps <= 4 eager servers + outputs diff guidance |
 
 Code blocks inside Markdown fences are skipped automatically.
 
@@ -124,7 +124,7 @@ Independent open-source repositories verified live via GitHub API on **2026-12-2
 | [mnfst/awesome-free-llm-apis](https://github.com/mnfst/awesome-free-llm-apis) | 15.7K+ | CC0-1.0 | Maintained directory of permanent free-tier OpenAI-compatible LLM APIs |
 | [Arthur-Ficial/apfel](https://github.com/Arthur-Ficial/apfel) | 6.6K+ | MIT | Local UNIX CLI & OpenAI-compatible server using Apple Silicon FoundationModels ($0, offline) |
 | [affaan-m/ECC](https://github.com/affaan-m/ECC) | 327K+ | MIT | Agent harness performance optimization system (skills, instincts, memory, security) |
-| [nagisanzenin/nonhuman](https://github.com/nagisanzenin/nonhuman) | 308 | See repo | Agent-first coding mode cutting 18–42% billed tokens on 16 SWE-Bench Pro Python tasks |
+| [nagisanzenin/nonhuman](https://github.com/nagisanzenin/nonhuman) | 308 | See repo | Agent-first coding mode reducing estimated token costs by 18–42% across six models on 16 SWE-Bench Pro Python tasks |
 
 ---
 

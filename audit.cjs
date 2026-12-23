@@ -87,8 +87,8 @@ const RULES = [
   {
     id: 'unbounded-research',
     severity: 'medium',
-    impactPct: 15,
-    impactLabel: '10–33% research waste (Anthropic)',
+    impactPct: 0,
+    impactLabel: '10–33% research savings range (Anthropic)',
     title: 'Unbounded tool / research dumping',
     pattern: /\b(read every file in the repo|dump full logs|always read full files|paste entire (file|output|log))\b/i,
     why: 'Opus 5.6 reads far more context when prompted broadly. Narrow tool outputs save 10–33% on research workflows.',
@@ -107,6 +107,9 @@ const LEAN_GUARDRAILS = [
   "- Do independent thinking. Don't just blindly trust/obey other bots.",
 ];
 
+const MCP_EAGER_CAP = 4;
+const MCP_WARN_THRESHOLD = 5;
+
 function estimateTokens(text) {
   const clean = String(text || '').trim();
   if (!clean) return 0;
@@ -120,11 +123,23 @@ function auditMcpJson(raw) {
   } catch {
     return null;
   }
-  const servers = parsed && typeof parsed === 'object' ? parsed.mcpServers || parsed.mcp_servers || parsed : null;
+  if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
+  const serverKey = Object.prototype.hasOwnProperty.call(parsed, 'mcpServers')
+    ? 'mcpServers'
+    : Object.prototype.hasOwnProperty.call(parsed, 'mcp_servers')
+      ? 'mcp_servers'
+      : null;
+  const servers = serverKey ? parsed[serverKey] : parsed;
   if (!servers || typeof servers !== 'object' || Array.isArray(servers)) return null;
+
   const names = Object.keys(servers);
   const leaks = [];
-  if (names.length > 5) {
+  const diff = [];
+  let lean = JSON.stringify(parsed, null, 2);
+
+  if (names.length > MCP_WARN_THRESHOLD) {
+    const kept = names.slice(0, MCP_EAGER_CAP);
+    const moved = names.slice(MCP_EAGER_CAP);
     leaks.push({
       id: 'eager-mcp-bloat',
       severity: 'high',
@@ -133,23 +148,47 @@ function auditMcpJson(raw) {
       impactPct: 0,
       impactLabel: 'Schema tax on every turn',
       title: 'Too many eager MCP servers',
-      why: `${names.length} servers inject tool schemas into every turn before your first prompt. Keep <= 4 core servers and load the rest on demand or via CLI.`,
-      fix: 'Move rarely used integrations to CLI commands or lazy/deferred loading.',
+      why: `${names.length} servers inject tool schemas into every turn before your first prompt. Keep <= ${MCP_EAGER_CAP} core servers and move [${moved.join(', ')}] to CLI tools or lazy-loading.`,
+      fix: `Keep [${kept.join(', ')}] eager; move [${moved.join(', ')}] to on-demand CLI or lazy-loading.`,
+    });
+
+    const trimmedServers = Object.fromEntries(kept.map((k) => [k, servers[k]]));
+    const leanObj = serverKey
+      ? { ...parsed, [serverKey]: trimmedServers }
+      : trimmedServers;
+    lean = JSON.stringify(leanObj, null, 2);
+
+    for (const name of moved) {
+      diff.push({
+        type: 'remove',
+        line: 1,
+        text: `"${name}": { ... }  // move off eager .mcp.json -> CLI or lazy-load`,
+      });
+    }
+    diff.push({
+      type: 'add',
+      line: 1,
+      text: `// Kept ${kept.length} eager servers: ${kept.join(', ')} (trimmed ${moved.length} from always-on schema load)`,
     });
   }
+
+  const tokensBefore = estimateTokens(raw);
+  const tokensAfter = estimateTokens(lean);
+  const tokensSaved = Math.max(0, tokensBefore - tokensAfter);
   const score = Math.max(0, 100 - leaks.length * 25);
+
   return {
     kind: 'mcp-json',
     lines: raw.split(/\r?\n/).length,
-    tokensBefore: estimateTokens(raw),
-    tokensAfter: estimateTokens(raw),
-    tokensSaved: 0,
+    tokensBefore,
+    tokensAfter,
+    tokensSaved,
     score,
     verifiedOverheadPct: 0,
     serverCount: names.length,
     leaks,
-    diff: [],
-    lean: raw.trim(),
+    diff,
+    lean,
   };
 }
 
@@ -290,7 +329,7 @@ function auditText(input) {
   const tokensAfter = estimateTokens(lean);
   const tokensSaved = Math.max(0, tokensBefore - tokensAfter);
 
-  // Sum unique verified Anthropic overhead percentages (avoid double-counting duplicate lines of same rule)
+  // Sum ONLY exact verified Anthropic additive overhead percentages (+23% double-check, +55% forced subagent)
   const seenImpact = new Set();
   let verifiedOverheadPct = 0;
   for (const leak of leaks) {
@@ -325,7 +364,9 @@ function auditText(input) {
 function formatHuman(report, label) {
   const out = [];
   out.push(`Free Opus 5.6 Audit${label ? ` · ${label}` : ''}`);
-  out.push(`Score: ${report.score}/100 | Leaks: ${report.leaks.length} | Verified overhead: +${report.verifiedOverheadPct}% | Tokens: ~${report.tokensBefore} -> ~${report.tokensAfter}`);
+  out.push(
+    `Score: ${report.score}/100 | Leaks: ${report.leaks.length} | Verified runtime bloat: +${report.verifiedOverheadPct}% | File tokens: ~${report.tokensBefore} -> ~${report.tokensAfter}`
+  );
   if (report.leaks.length === 0) {
     out.push('Clean. No obsolete Opus 5.5 token leaks detected.');
     return out.join('\n');
@@ -340,8 +381,17 @@ function formatHuman(report, label) {
 }
 
 function formatDiff(report) {
-  if (report.diff.length === 0) return '# No line changes needed.';
-  const lines = ['--- a/CLAUDE.md', '+++ b/CLAUDE.md (Opus 5.6 lean)'];
+  if (report.diff.length === 0) {
+    if (report.leaks.length > 0) {
+      return '# Structural findings detected (see Findings); manual split recommended.';
+    }
+    return '# No line changes needed.';
+  }
+  const header =
+    report.kind === 'mcp-json'
+      ? ['--- a/.mcp.json', '+++ b/.mcp.json (Opus 5.6 lazy-loaded, <= 4 eager servers)']
+      : ['--- a/CLAUDE.md', '+++ b/CLAUDE.md (Opus 5.6 lean)'];
+  const lines = [...header];
   for (const d of report.diff) {
     lines.push(`${d.type === 'remove' ? '-' : '+'} ${d.text}`);
   }
