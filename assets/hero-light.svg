@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="1200" height="400" role="img" aria-label="Free Opus: Cut Opus 5.6 token burn and route 90% of routine work to free models">
+  <defs>
+    <pattern id="grid-l" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#dbe5f2" stroke-width="1"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="400" rx="26" fill="#f5f8fc"/>
+  <rect width="1200" height="400" rx="26" fill="url(#grid-l)" opacity="0.72"/>
+  <rect x="1.5" y="1.5" width="1197" height="397" rx="25" fill="none" stroke="#c8d7ea" stroke-width="2"/>
+
+  <!-- Left typography -->
+  <g font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" fill="#0d1829">
+    <rect x="58" y="48" width="268" height="32" rx="16" fill="#e5eefc" stroke="#bfd3f5"/>
+    <circle cx="78" cy="64" r="5" fill="#0b875b"/>
+    <text x="92" y="69" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" font-weight="600" letter-spacing="1.2" fill="#1455d9">OPUS 5.6 · 90/10 STACK</text>
+
+    <text x="54" y="180" font-size="88" font-weight="800" letter-spacing="-3.2">Free Opus</text>
+    <text x="58" y="232" font-size="25" font-weight="500" fill="#3a4c67">Cut Opus 5.6 token burn. Route 90% of routine</text>
+    <text x="58" y="264" font-size="25" font-weight="500" fill="#3a4c67">work to free Sonnet 5.6, local Mac, and free APIs.</text>
+
+    <!-- Evidence pills -->
+    <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" font-weight="600">
+      <rect x="58" y="302" width="172" height="38" rx="10" fill="#ffffff" stroke="#d0dcea"/>
+      <text x="74" y="326" fill="#d94826">-23% double-check</text>
+
+      <rect x="242" y="302" width="186" height="38" rx="10" fill="#ffffff" stroke="#d0dcea"/>
+      <text x="258" y="326" fill="#d94826">-55% subagent tax</text>
+
+      <rect x="440" y="302" width="184" height="38" rx="10" fill="#e6f6ef" stroke="#a6dec7"/>
+      <text x="456" y="326" fill="#0b7a52">90% $0 routed</text>
+    </g>
+  </g>
+
+  <!-- Right architectural meter card -->
+  <g transform="translate(690 46)">
+    <rect width="454" height="308" rx="20" fill="#ffffff" stroke="#c8d7ea" stroke-width="2"/>
+    <rect x="0" y="0" width="454" height="44" rx="20" fill="#0e1b30"/>
+    <rect x="0" y="24" width="454" height="20" fill="#0e1b30"/>
+    <circle cx="24" cy="22" r="5" fill="#d94826"/>
+    <circle cx="42" cy="22" r="5" fill="#e8a33a"/>
+    <circle cx="60" cy="22" r="5" fill="#18a36c"/>
+    <text x="82" y="27" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#b9cce8">audit.cjs · token budget telemetry</text>
+
+    <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace">
+      <text x="24" y="80" font-size="13" font-weight="700" fill="#506480">BEFORE · BLOATED 5.5 CONFIG</text>
+      <rect x="24" y="92" width="406" height="24" rx="7" fill="#fdece8" stroke="#f5c2b6"/>
+      <rect x="24" y="92" width="380" height="24" rx="7" fill="#d94826"/>
+      <text x="36" y="109" font-size="12" font-weight="700" fill="#ffffff">100% Opus max · +78% bloat</text>
+
+      <text x="24" y="152" font-size="13" font-weight="700" fill="#506480">AFTER · LEAN 5.6 + 90/10 ROUTE</text>
+      <rect x="24" y="164" width="406" height="24" rx="7" fill="#e8f5ef" stroke="#b4e2cf"/>
+      <rect x="24" y="164" width="320" height="24" rx="7" fill="#0b875b"/>
+      <rect x="348" y="164" width="46" height="24" rx="7" fill="#1455d9"/>
+      <text x="36" y="181" font-size="12" font-weight="700" fill="#ffffff">90% free Sonnet 5.6 / apfel / API</text>
+      <text x="357" y="181" font-size="11" font-weight="700" fill="#ffffff">10%</text>
+
+      <line x1="24" y1="214" x2="430" y2="214" stroke="#e2ebf5" stroke-width="1.5"/>
+      <text x="24" y="242" font-size="13" fill="#0d1829" font-weight="700">60-SECOND LOCAL CLI</text>
+      <text x="24" y="266" font-size="13" fill="#1455d9">$ ./doctor.sh &amp;&amp; node audit.cjs --diff</text>
+      <text x="24" y="288" font-size="12" fill="#506480">Zero deps · Node 20+ · MIT · Verified Dec 2026</text>
+    </g>
+  </g>
+</svg>

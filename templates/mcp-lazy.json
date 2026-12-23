@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "."]
+    },
+    "docs": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp"]
+    }
+  },
+  "_notes": [
+    "Keep <= 4 always-loaded MCP servers in .mcp.json to avoid paying tool-schema tokens on every turn.",
+    "Prefer local CLI tools (gh, git, jq, curl, psql) over eager MCP servers for infrequent tasks."
+  ]
+}

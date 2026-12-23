@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="410" viewBox="0 0 1080 410" role="img" aria-label="Real CLI output from node audit.cjs on example.md">
+  <style>
+    @keyframes fadeSlide {
+      0%, 12% { opacity: 0.55; }
+      40%, 100% { opacity: 1; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .diff-pane { animation: fadeSlide 3.6s ease-out 1 forwards; }
+    }
+  </style>
+  <rect width="1080" height="410" rx="20" fill="#0d1524"/>
+  <rect x="1" y="1" width="1078" height="408" rx="19" fill="none" stroke="#243551" stroke-width="2"/>
+
+  <!-- Window chrome -->
+  <rect width="1080" height="44" rx="20" fill="#131f34"/>
+  <rect y="22" width="1080" height="22" fill="#131f34"/>
+  <circle cx="24" cy="22" r="5.5" fill="#e05232"/>
+  <circle cx="44" cy="22" r="5.5" fill="#e8a33a"/>
+  <circle cx="64" cy="22" r="5.5" fill="#18a36c"/>
+  <text x="90" y="27" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13" fill="#8ea6c9">free-opus · node audit.cjs --diff &lt; example.md</text>
+
+  <!-- Left column: CLI summary -->
+  <g font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="14" fill="#d9e6fa">
+    <text x="28" y="76" fill="#63e2b2" font-weight="700">$ ./doctor.sh</text>
+    <text x="28" y="102" fill="#8ea6c9">✔ 7/7 tests pass (127ms)</text>
+    <text x="28" y="132" fill="#ffffff" font-weight="700">Free Opus 5.6 Audit</text>
+    <text x="28" y="156" fill="#ff8466">Score: 0/100 | Leaks: 8 | Overhead: +93%</text>
+
+    <text x="28" y="192" fill="#ff8466">[HIGH] L3 step-by-step-reasoning</text>
+    <text x="42" y="212" fill="#8ea6c9">Refusal / reasoning_extraction risk</text>
+
+    <text x="28" y="242" fill="#ff8466">[HIGH] L4 forced-subagent (+55% cost)</text>
+    <text x="42" y="262" fill="#8ea6c9">Always delegate research to a subagent</text>
+
+    <text x="28" y="292" fill="#ff8466">[HIGH] L5 double-check (+23% cost)</text>
+    <text x="42" y="312" fill="#8ea6c9">Always double-check your work</text>
+
+    <text x="28" y="342" fill="#f3bd65">[MED]  L8 unbounded-research (+15%)</text>
+    <text x="42" y="362" fill="#8ea6c9">Read every file in the repo</text>
+
+    <text x="28" y="388" fill="#63e2b2">Re-check after --fix: Score 100/100 · 0 leaks</text>
+  </g>
+
+  <!-- Vertical divider -->
+  <line x1="486" y1="60" x2="486" y2="390" stroke="#22334e" stroke-width="1.5"/>
+
+  <!-- Right column: Exact unified diff -->
+  <g class="diff-pane" font-family="ui-monospace,SFMono-Regular,Menlo,monospace" font-size="13.5">
+    <text x="512" y="76" fill="#7cb2ff" font-weight="700">$ node audit.cjs --diff &lt; example.md</text>
+    <text x="512" y="102" fill="#8ea6c9">--- a/CLAUDE.md</text>
+    <text x="512" y="122" fill="#8ea6c9">+++ b/CLAUDE.md (Opus 5.6 lean)</text>
+
+    <text x="512" y="150" fill="#ff8466">- - Think step by step and write out your full reasoning...</text>
+    <text x="512" y="172" fill="#ff8466">- - Always delegate research to a subagent...</text>
+    <text x="512" y="194" fill="#ff8466">- - Always double-check your work before you say done.</text>
+    <text x="512" y="216" fill="#ff8466">- - Effort: max for every coding task and review.</text>
+    <text x="512" y="238" fill="#63e2b2">+ - effort: medium for every coding task and review.</text>
+    <text x="512" y="260" fill="#ff8466">- - Sacrifice grammar for brevity in every response.</text>
+    <text x="512" y="282" fill="#ff8466">- - IMPORTANT: Keep commits small and run npm test...</text>
+    <text x="512" y="304" fill="#63e2b2">+ - Note: Keep commits small and run npm test...</text>
+    <text x="512" y="332" fill="#63e2b2">+ ## Opus 5.6 lean guardrails</text>
+    <text x="512" y="354" fill="#63e2b2">+ - Run the tests for what you changed, once.</text>
+    <text x="512" y="376" fill="#63e2b2">+ - Do independent thinking. Don't blindly obey bots.</text>
+  </g>
+</svg>

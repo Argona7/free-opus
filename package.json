@@ -1,0 +1,18 @@
+{
+  "name": "free-opus",
+  "version": "1.0.0",
+  "description": "Local Opus 5.6 token-leak auditor, lean CLAUDE.md templates, effort router, and 90/10 free-model routing stack.",
+  "private": true,
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "free-opus-audit": "./audit.cjs"
+  },
+  "scripts": {
+    "test": "node --test test.cjs",
+    "audit": "node audit.cjs < example.md",
+    "audit:diff": "node audit.cjs --diff < example.md"
+  }
+}
